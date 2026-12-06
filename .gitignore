@@ -1,48 +1,8 @@
-<<<<<<< HEAD
-# Prerequisites
-*.d
-
-# Compiled Object files
-*.slo
-*.lo
-*.o
-*.obj
-
-# Precompiled Headers
-*.gch
-*.pch
-
-# Linker files
-*.ilk
-
-# Debugger Files
-*.pdb
-
-# Compiled Dynamic libraries
-*.so
-*.dylib
-*.dll
-*.so.*
-
-# Fortran module files
-*.mod
-*.smod
-
-# Compiled Static libraries
-*.lai
-*.la
-*.a
-*.lib
-
-# Executables
-*.exe
-*.out
-*.app
-
 # Build directories
 build/
 Build/
 build-*/
+cmake-build-*/
 
 # CMake generated files
 CMakeFiles/
@@ -52,19 +12,55 @@ Makefile
 install_manifest.txt
 compile_commands.json
 
+# Compiled object files
+*.o
+*.obj
+*.d
+
+# Precompiled headers
+*.gch
+*.pch
+
+# Linker / debugger files
+*.ilk
+*.pdb
+*.dwo
+
+# Libraries
+*.so
+*.so.*
+*.dylib
+*.dll
+*.a
+*.lib
+*.la
+*.lai
+*.slo
+*.lo
+
+# Executables
+*.exe
+*.out
+*.app
+hotel
+
+# Fortran module files
+*.mod
+*.smod
+
 # Temporary files
 *.tmp
 *.log
 *.bak
 *.swp
 
+# Tests output and cache
+Testing/
+.cache/
+
 # vcpkg
 vcpkg_installed/
 
-# debug information files
-*.dwo
-
-# test output & cache
-Testing/
-.cache/
-=======
+# Editors
+.vscode/
+.idea/
