@@ -16,11 +16,16 @@ class Date {
         long long toDays() const;
 
     public:
-        Date(int day, int month, int year);
+        Date(int d, int m, int y): day(d), month(m), year(y) {
+            if(!isValidDate(d, m, y)) {
+                throw std::invalid_argument("Invalid date");
+            }
+        } 
 
-        int getDay() const;
-        int getMonth() const;
-        int getYear() const;
+
+        int getDay() const {return day; }
+        int getMonth() const {return month; }
+        int getYear() const {return year; }
 
         bool operator<(const Date& other) const;
         bool operator==(const Date& other) const;

@@ -52,23 +52,6 @@ long long Date::toDays() const {
     return era * 146097 + static_cast<long long>(doe) - 719468;
 }
 
-Date::Date(int d, int m, int y): day(d), month(m), year(y){
-    if(!isValidDate(d, m, y)) {
-        throw std::invalid_argument("Invalid date");
-    }
-}
-
-int Date::getDay() const {
-    return day;
-}
-
-int Date::getMonth() const {
-    return month;
-}
-
-int Date::getYear() const {
-    return year;
-}
 
 bool Date::operator<(const Date& other) const {
     return this->toDays() < other.toDays();
