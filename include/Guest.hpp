@@ -12,5 +12,7 @@ class Guest {
     
         int getId() const {return id_; }
         const std::string& getName() const {return name_; }
+        const std::string& getContact() const {return contact_; }
+        
 
 };
