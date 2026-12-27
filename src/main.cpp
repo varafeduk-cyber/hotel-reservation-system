@@ -12,11 +12,13 @@ int main() {
     rooms.push_back(std::make_unique<Suite>(301, 4, 150.0, true));
 
     for (int nights : {3, 7, 14}) {
-        std::cout << "=== " << nights << "nights ===\n";
+        std::cout << "=== " << nights << " nights ===\n";
         for (const auto& r : rooms) {
             r->printDetails();
             std::cout << " -> " << r->calculatePrice(nights) << " €\n";
         }
     }
+
+
     return 0;
 }
