@@ -5,7 +5,7 @@ std::unique_ptr<Room> RoomFactory::createRoom(RoomType type, int num, int cap, d
         case RoomType::Standard:
             return std::make_unique<StandardRoom>(num, cap, price, opts.balcony);
         case RoomType::Deluxe:
-            return std::make_unique<DeluxeRoom>(num, cap, price, opts.breakfast);
+            return std::make_unique<DeluxeRoom>(num, cap, price, opts.breakfastDays);
         case RoomType::Suite:
             return std::make_unique<Suite>(num, cap, price, opts.jacuzzi);
         default:

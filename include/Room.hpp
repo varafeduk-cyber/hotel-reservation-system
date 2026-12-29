@@ -23,8 +23,11 @@ class Room {
         
         int getRoomNumber() const {return roomNumber; }
         int getCapacity() const {return capacity; }
+        double getBasePricePerNight() const {return basePricePerNight; }
 
         virtual void printDetails() const;
         virtual double calculatePrice(int nights) const = 0;
-        virtual std::string getTypeName() const = 0;      
+        virtual std::string getTypeName() const = 0; 
+        virtual int getExtra() const = 0; 
+
 };

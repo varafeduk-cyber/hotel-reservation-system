@@ -14,4 +14,5 @@ class DeluxeRoom : public Room {
         double calculatePrice(int nights) const override;
         void printDetails() const override;
         std::string getTypeName() const override {return "Deluxe"; }
+        int getExtra() const override { return breakfastDays; }
 };

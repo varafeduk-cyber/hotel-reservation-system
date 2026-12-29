@@ -10,4 +10,5 @@ class Suite : public Room {
         double calculatePrice(int nights) const override;
         void printDetails() const override;
         std::string getTypeName() const override {return "Suite"; }
+        int getExtra() const override { return hasJacuzzi; }
 };

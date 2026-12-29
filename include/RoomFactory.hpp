@@ -12,7 +12,7 @@ enum class RoomType {Standard, Deluxe, Suite};
 
 struct RoomOptions{
     bool balcony = false;
-    bool breakfast = false;
+    int breakfastDays = 0;
     bool jacuzzi = false;
 };
 

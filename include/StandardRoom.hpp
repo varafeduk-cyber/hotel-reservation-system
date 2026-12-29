@@ -10,4 +10,5 @@ class StandardRoom : public Room {
         double calculatePrice(int nights) const override;
         std::string getTypeName() const override {return "Standard"; }
         void printDetails() const override;
+        int getExtra() const override { return hasBalcony; }
 };

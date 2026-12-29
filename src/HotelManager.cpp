@@ -1,5 +1,7 @@
 #include "HotelManager.hpp"
 #include <iostream>
+#include <fstream>
+#include <sstream>
 #include "BookingException.hpp"
 
 
@@ -12,11 +14,11 @@ Room* HotelManager::findRoom(int num) const {
     return nullptr;
 }
 
-void HotelManager::addRoom(RoomType type, int num, int cap, double price) {
+void HotelManager::addRoom(RoomType type, int num, int cap, double price, const RoomOptions& opts) {
     if(findRoom(num)) {
         throw BookingException("Room already exists");
     }
-    auto room = RoomFactory::createRoom(type, num, cap, price);
+    auto room = RoomFactory::createRoom(type, num, cap, price, opts);
     rooms.push_back(std::move(room));
 }
 
@@ -72,3 +74,33 @@ bool HotelManager::cancelBooking(int bookingId) {
     }
     return false;
 }
+
+void HotelManager::saveToFile() const {
+    std::ofstream file("rooms.txt");
+    if(!file.is_open()) {
+        std::cout << "Can't open the file\n";
+        return;
+    }
+    for (const auto& room : rooms) {
+        file << room->getTypeName() << ';' << room->getRoomNumber() << ';' << room->getCapacity() << ';' << room->getBasePricePerNight() << ';' << room->getExtra() << '\n';
+    }
+    std::ofstream guestFile("guests.txt");
+    if(!file.is_open()) {
+        std::cout << "Can't open the file\n";
+        return;
+    }
+    for (const auto& guest : guests) {
+        guestFile << guest.getId() << ';' << guest.getName() << ';' << guest.getContact() << '\n';
+    }
+    std::ofstream bookingFile("bookings.txt");
+    if(!file.is_open()) {
+        std::cout << "Can't open the file\n";
+        return;
+    }
+    for (const auto& booking : bookings) {
+        bookingFile << booking.getBookingId() << ';' << booking.getRoomNumber() << ';' << booking.getGuestId() << ';'
+                    << booking.getCheckIn().toString() << ';' << booking.getCheckOut().toString() << ';' << booking.getTotalPrice() 
+                    << ';' << booking.isActive() << '\n';
+    }
+}
+

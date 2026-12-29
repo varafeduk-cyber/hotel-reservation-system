@@ -20,7 +20,7 @@ class HotelManager {
         HotelManager(const HotelManager&) = delete;
         HotelManager& operator = (const HotelManager&) = delete;
 
-        void addRoom(RoomType type, int num, int cap, double price);
+        void addRoom(RoomType type, int num, int cap, double price, const RoomOptions& opts = {});
         int addGuest(const std::string& name, const std::string& contact);
         Room* findRoom(int num) const;
         bool isRoomAvailable(int num, const Date& in, const Date& out) const;
