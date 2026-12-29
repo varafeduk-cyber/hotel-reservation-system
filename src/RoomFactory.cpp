@@ -14,8 +14,8 @@ std::unique_ptr<Room> RoomFactory::createRoom(RoomType type, int num, int cap, d
 }
 
 std::unique_ptr<Room> RoomFactory::createRoom(const std::string& type, int num, int cap, double price, const RoomOptions& opts) {
-    if (type == "standard") return createRoom(RoomType::Standard, num, cap, price, opts);
-    if (type == "deluxe") return createRoom(RoomType::Deluxe, num, cap, price, opts);
-    if (type == "suite") return createRoom(RoomType::Suite, num, cap, price, opts);
+    if (type == "Standard") return createRoom(RoomType::Standard, num, cap, price, opts);
+    if (type == "Deluxe") return createRoom(RoomType::Deluxe, num, cap, price, opts);
+    if (type == "Suite") return createRoom(RoomType::Suite, num, cap, price, opts);
     throw std::invalid_argument("Unknown room type: " + type);
 }
