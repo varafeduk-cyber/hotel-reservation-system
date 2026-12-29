@@ -64,3 +64,8 @@ vcpkg_installed/
 # Editors
 .vscode/
 .idea/
+
+# Data files
+rooms.txt
+guests.txt
+bookings.txt
